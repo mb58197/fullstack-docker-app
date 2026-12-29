@@ -20,5 +20,6 @@ spec:
             - containerPort: 5000
           env:
             - name: MONGO_URI
-              value: "mongodb+srv://meghnabekal_db_user:mb58197git@cluster0.wkinwms.mongodb.net/?retryWrites=true&w=majority"
+              value: "mongodb+srv://<username>:<password>@<cluster-url>/?retryWrites=true&w=majority"
+
 
