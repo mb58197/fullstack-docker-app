@@ -1,0 +1,28 @@
+{
+  "family": "fullstack-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::399008175206:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "backend",
+      "image": "amazonaws.com",
+      "essential": true,
+      "portMappings": [{ "containerPort": 5000, "protocol": "tcp" }],
+      "environment": [
+        { "name": "MONGO_URI", "value": "mongodb+srv://meghnabekal_db_user:mb58197git@cluster0.wkinwms.mongodb.net/?retryWrites=true&w=majority" }
+      ]
+    },
+    {
+      "name": "frontend",
+      "image": "amazonaws.com",
+      "essential": true,
+      "portMappings": [{ "containerPort": 3000, "protocol": "tcp" }],
+      "environment": [
+        { "name": "BACKEND_URL", "value": "http://localhost:5000" }
+      ]
+    }
+  ]
+}
