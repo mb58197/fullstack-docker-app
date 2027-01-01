@@ -2,24 +2,20 @@ pipeline {
     agent any
 
     environment {
-        REPO_DIR = '/var/www/apps/flask-backend'
-        APP_DIR  = '/var/www/apps/flask-backend/backend'
+        APP_DIR = '/var/www/apps/flask-backend/backend'
     }
 
     stages {
-        stage('Pull Latest Code') {
+        stage('Deploy Latest Code') {
             steps {
-                dir("${REPO_DIR}") {
-                    git branch: 'main', url: 'https://github.com/mb58197/fullstack-docker-app'
-                }
+                sh 'mkdir -p /var/www/apps/flask-backend/backend'
+                sh 'cp -rf backend/* /var/www/apps/flask-backend/backend/'
             }
         }
         stage('Install Flask Dependencies') {
             steps {
                 dir("${APP_DIR}") {
-                    sh '''
-                        /var/www/apps/flask-backend/venv/bin/pip install -r requirements.txt
-                    '''
+                    sh '/var/www/apps/flask-backend/venv/bin/pip install -r requirements.txt'
                 }
             }
         }
