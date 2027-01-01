@@ -22,7 +22,7 @@ pipeline {
         stage('Test Express') {
             steps {
                 dir("${APP_DIR}") {
-                    sh 'node --check app.js'
+                    sh 'node --check server.js'
                 }
             }
         }
