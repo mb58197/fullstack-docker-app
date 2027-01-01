@@ -2,16 +2,14 @@ pipeline {
     agent any
 
     environment {
-        REPO_DIR = '/var/www/apps/express-frontend'
-        APP_DIR  = '/var/www/apps/express-frontend/frontend'
+        APP_DIR = '/var/www/apps/express-frontend/frontend'
     }
 
     stages {
-        stage('Pull Latest Code') {
+        stage('Deploy Latest Code') {
             steps {
-                dir("${REPO_DIR}") {
-                    git branch: 'main', url: 'https://github.com/mb58197/fullstack-docker-app'
-                }
+                sh 'mkdir -p /var/www/apps/express-frontend/frontend'
+                sh 'cp -rf frontend/* /var/www/apps/express-frontend/frontend/'
             }
         }
         stage('Install Express Dependencies') {
@@ -24,7 +22,7 @@ pipeline {
         stage('Test Express') {
             steps {
                 dir("${APP_DIR}") {
-                    sh 'node --check server.js'
+                    sh 'node --check app.js'
                 }
             }
         }
