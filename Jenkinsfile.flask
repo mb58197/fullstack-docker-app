@@ -2,36 +2,35 @@ pipeline {
     agent any
 
     environment {
-        APP_DIR = '/var/www/apps/flask-backend'
+        REPO_DIR = '/var/www/apps/flask-backend'
+        APP_DIR  = '/var/www/apps/flask-backend/backend'
     }
 
     stages {
-        stage('Pull Code') {
+        stage('Pull Latest Code') {
             steps {
-                dir("${APP_DIR}") {
+                dir("${REPO_DIR}") {
                     git branch: 'main', url: 'https://github.com/mb58197/fullstack-docker-app'
                 }
             }
         }
-        stage('Install Dependencies') {
+        stage('Install Flask Dependencies') {
             steps {
                 dir("${APP_DIR}") {
                     sh '''
-                        python3 -m venv venv
-                        . venv/bin/activate
-                        pip install -r requirements.txt
+                        /var/www/apps/flask-backend/venv/bin/pip install -r requirements.txt
                     '''
                 }
             }
         }
-        stage('Test') {
+        stage('Test Flask') {
             steps {
                 dir("${APP_DIR}") {
-                    sh '. venv/bin/activate && python3 -m py_compile app.py'
+                    sh '/var/www/apps/flask-backend/venv/bin/python -m py_compile app.py'
                 }
             }
         }
-        stage('Restart Flask App') {
+        stage('Restart Flask') {
             steps {
                 sh 'pm2 restart flask-backend'
             }
